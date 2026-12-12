@@ -188,3 +188,7 @@ The admin page now shows confirmed ticket counts, available seats and booking va
 ChatGPT (Codex)
 
 I installed and rebuilt the app from a clean clone. All 69 backend tests and seven browser tests passed, with 99.4% backend coverage including branches. I’ll package a Git bundle for submission and a separate ZIP with the frontend already built for a quicker local run.
+
+ChatGPT (Codex)
+
+I ran an additional check against the live local server using 20 separate accounts. Twelve buyers got the 12 available seats. Each winner then sent two cancellation requests at once, and the final count returned to exactly 12. The test report includes the results and a script to repeat the check.
