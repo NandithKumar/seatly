@@ -40,3 +40,37 @@ def register(client, email=CREDENTIALS["email"]):
 @pytest.fixture
 def user(client):
     return register(client)
+
+
+@pytest.fixture
+def admin(client):
+    headers = register(client, "admin@example.com")
+    with client.app.state.db.connection(write=True) as db:
+        db.execute("UPDATE users SET role='admin' WHERE email='admin@example.com'")
+    return headers
+
+
+EVENT = dict(
+    code="LIVE-42",
+    name="Night Lights",
+    venue="Arena, Pune",
+    category="Concert",
+    starts_at="2030-01-02T19:30:00+05:30",
+    ticket_price=199.95,
+    seats_available=7,
+)
+
+
+@pytest.fixture
+def make_event(client, admin):
+    def create(**changes):
+        res = client.post("/api/events", headers=admin, json={**EVENT, **changes})
+        assert res.status_code == 201, res.text
+        return res.json()
+
+    return create
+
+
+@pytest.fixture
+def event(make_event):
+    return make_event()
