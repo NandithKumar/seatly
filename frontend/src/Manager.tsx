@@ -1,5 +1,13 @@
 import { useState, type FormEvent } from "react";
-import { Plus, Pencil, Trash2, Armchair } from "lucide-react";
+import {
+  Plus,
+  Pencil,
+  Trash2,
+  Armchair,
+  CalendarDays,
+  Ticket,
+  IndianRupee,
+} from "lucide-react";
 import { api, message, type Show, useList } from "./api";
 import { Details, Empty, Modal, Notice, localDate, money, photo } from "./ui";
 
@@ -14,11 +22,47 @@ const labels = {
 };
 const submitLabels = { ...labels, new: "Create event", edit: "Save changes" };
 
+interface Summary extends Show {
+  confirmed_tickets: number;
+  booked_paise: number;
+}
+
+function Totals({ rows }: { rows: Summary[] }) {
+  const seats = rows.reduce((n, r) => n + r.seats_available, 0);
+  const booked = rows.reduce((n, r) => n + r.confirmed_tickets, 0);
+  const paise = rows.reduce((n, r) => n + r.booked_paise, 0);
+  const metrics = [
+    { title: "Upcoming events", value: rows.length, Icon: CalendarDays },
+    { title: "Tickets confirmed", value: booked, Icon: Ticket },
+    { title: "Seats available", value: seats, Icon: Armchair },
+    {
+      title: "Booking value",
+      value: paise ? money(paise / 100) : "₹0",
+      Icon: IndianRupee,
+    },
+  ];
+  return (
+    <section className="metrics" aria-label="Event totals">
+      {metrics.map(({ title, value, Icon }) => (
+        <div key={title}>
+          <span>
+            <Icon />
+          </span>
+          <div>
+            <p>{title}</p>
+            <b>{value}</b>
+          </div>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 export function Manager({ query }: { query: string }) {
   const [revision, refresh] = useState(0);
   const [action, setAction] = useState<Action>();
-  const { data, error, loading } = useList<Show>(
-    query ? "/events/search?q=" + encodeURIComponent(query) : "/events",
+  const { data, error, loading } = useList<Summary>(
+    "/admin/events?q=" + encodeURIComponent(query),
     revision,
     150,
   );
@@ -32,6 +76,7 @@ export function Manager({ query }: { query: string }) {
         </button>
       </div>
       <Notice error={error} />
+      {!error && (!loading || data.length > 0) && <Totals rows={data} />}
       {!data.length &&
         !error &&
         (loading ? (

@@ -1289,3 +1289,87 @@ form .stepper input[type="number"] {
     transition: none !important;
   }
 }
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.metrics > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 16px;
+  padding: 18px;
+}
+.metrics span {
+  display: grid;
+  place-items: center;
+  background: #f2ecff;
+  width: 45px;
+  flex: none;
+  aspect-ratio: 1;
+  color: #6a3bec;
+  border-radius: 13px;
+}
+.metrics > div:nth-child(2) span {
+  color: #13755d;
+  background: #e3f6ee;
+}
+.metrics > div:nth-child(3) span {
+  color: #235baa;
+  background: #e5f0ff;
+}
+.metrics > div:nth-child(4) span {
+  color: #a85b0b;
+  background: #fff2de;
+}
+.metrics svg {
+  width: 21px;
+  height: 21px;
+}
+.metrics p {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 560;
+}
+.metrics b {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1020px) {
+  .metrics > div {
+    padding: 12px;
+    gap: 10px;
+  }
+  .metrics span {
+    width: 34px;
+  }
+  .metrics b {
+    font-size: 20px;
+  }
+}
+@media (max-width: 815px) {
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .metrics p {
+    font-size: 12px;
+  }
+  .metrics > div {
+    gap: 8px;
+  }
+}
+@media (max-width: 425px) {
+  .metrics > div {
+    display: block;
+    padding: 12px;
+  }
+  .metrics span {
+    display: none;
+  }
+}
