@@ -103,3 +103,17 @@ def save(db, body, now, event_id=None):
     except sqlite3.IntegrityError:
         raise HTTPException(409, "Event code already exists. Choose another code.") from None
     return present(get_event(db, event_id))
+
+
+def reserved(db, event_id):
+    return db.execute(
+        """SELECT COALESCE(SUM(tickets),0) FROM bookings
+                        WHERE event_id=? AND status='confirmed'""",
+        (event_id,),
+    ).fetchone()[0]
+
+
+def check_capacity(db, event_id, available):
+    # The venue limit includes sold tickets, which may still be returned.
+    if available + reserved(db, event_id) > 1000000:
+        raise HTTPException(422, "Maximum capacity including confirmed tickets is 1,000,000")

@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from . import auth, events
+from . import auth, bookings, events
 from .database import Database
 
 
@@ -22,6 +22,7 @@ def create_app(path: Path, secret: str, clock=utc_now):
     app.state.db = Database(path)
     app.include_router(auth.router)
     app.include_router(events.router)
+    app.include_router(bookings.router)
 
     @app.exception_handler(RequestValidationError)
     async def invalid_input(request, exc):

@@ -3,7 +3,19 @@ from datetime import UTC, datetime, time
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 
 from .auth import admin, current_user
-from .inventory import AddSeats, Edit, Event, Price, get_event, iso, present, require_upcoming, save
+from .inventory import (
+    AddSeats,
+    Edit,
+    Event,
+    Price,
+    check_capacity,
+    get_event,
+    iso,
+    present,
+    require_upcoming,
+    reserved,
+    save,
+)
 
 router = APIRouter(prefix="/api/events", tags=["Events"])
 
@@ -22,6 +34,7 @@ def update(event_id: int, body: Edit, request: Request):
             raise HTTPException(409, "Event changed. Close and reopen the editor for fresh data.")
         merged = {key: old[key] for key in Event.model_fields}
         merged.update(body.model_dump(exclude_unset=True, exclude={"version"}))
+        check_capacity(db, event_id, merged["seats_available"])
         return save(db, Event(**merged), request.app.state.clock(), event_id)
 
 
@@ -30,8 +43,7 @@ def add_seats(event_id: int, body: AddSeats, request: Request):
     with request.app.state.db.connection(write=True) as db:
         old = get_event(db, event_id)
         require_upcoming(old, request.app.state.clock())
-        if old["seats_available"] + body.seats > 1000000:
-            raise HTTPException(422, "Maximum availability is 1,000,000 seats")
+        check_capacity(db, event_id, old["seats_available"] + body.seats)
         db.execute(
             "UPDATE events SET seats_available=seats_available+?, version=version+1 WHERE id=?",
             (body.seats, event_id),
@@ -43,6 +55,8 @@ def add_seats(event_id: int, body: AddSeats, request: Request):
 def remove(event_id: int, request: Request):
     with request.app.state.db.connection(write=True) as db:
         get_event(db, event_id)
+        if reserved(db, event_id):
+            raise HTTPException(409, "Cannot delete an event with confirmed bookings")
         db.execute("UPDATE events SET archived=1 WHERE id=?", (event_id,))
     return Response(status_code=204)
 
