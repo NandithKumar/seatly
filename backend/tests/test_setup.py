@@ -32,8 +32,9 @@ def test_demo_is_explicit_and_restart_does_not_reset_inventory(tmp_path):
 
 
 def test_bootstrap_admin_does_not_elevate_existing_user(client, user):
-    from backend.server import provision
     from conftest import CREDENTIALS
+
+    from backend.server import provision
 
     with pytest.raises(ValueError):
         provision(client.app, **CREDENTIALS)

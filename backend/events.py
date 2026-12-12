@@ -30,6 +30,7 @@ def create(body: Event, request: Request):
 def update(event_id: int, body: Edit, request: Request):
     with request.app.state.db.connection(write=True) as db:
         old = present(get_event(db, event_id))
+        require_upcoming(old, request.app.state.clock())
         if body.version is not None and old["version"] != body.version:
             raise HTTPException(409, "Event changed. Close and reopen the editor for fresh data.")
         merged = {key: old[key] for key in Event.model_fields}
