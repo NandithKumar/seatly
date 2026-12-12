@@ -192,3 +192,19 @@ I installed and rebuilt the app from a clean clone. All 69 backend tests and sev
 ChatGPT (Codex)
 
 I ran an additional check against the live local server using 20 separate accounts. Twelve buyers got the 12 available seats. Each winner then sent two cancellation requests at once, and the final count returned to exactly 12. The test report includes the results and a script to repeat the check.
+
+ChatGPT (Codex)
+
+The trial bundle passed Git verification and cloned successfully. I also checked the README links and AI co-author trailers. This chat has no native export option available to me, so I used the assessment’s plain-text fallback in `prompts/`. I’ll check the final bundle and launch the extracted ZIP before handing them over.
+
+ChatGPT (Codex)
+
+**Seatly is built and tested.** All 76 tests passed, with 99.4% backend coverage. When 20 users competed for 12 seats, exactly 12 bookings succeeded. Duplicate cancellation requests restored exactly 12 seats.
+
+- **Submit** [Paladugu-Nandith-Kumar.bundle]([local path redacted]). I verified it and cloned all 20 commits, including the TDD history, AI credits, README, screenshots and test report.
+- **Run locally** [Seatly-Local.zip]([local path redacted]). Extract it, open PowerShell in the `Seatly` folder and run `py -3.11 demo.py`. Open [Seatly](http://127.0.0.1:8000) and try **Demo attendee** and **Demo admin**.
+- **Preview** [Seatly-Preview.jpg]([local path redacted])
+
+**Before uploading**, review the AI disclosure and `prompts/ChatGPT-Codex.txt`. I used the assessment’s plain-text fallback because a native chat export was unavailable. Include any other AI sessions you used.
+
+I tested the app locally on Linux. I haven’t deployed or submitted it.
