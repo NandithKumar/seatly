@@ -136,3 +136,22 @@ def test_capacity_reserves_space_for_returns(client, user, event, admin):
         == 422
     )
     assert available(client, user) == 6
+
+
+def test_failure_between_decrement_and_insert_rolls_back(client, user, event):
+    import sqlite3
+
+    with client.app.state.db.connection(write=True) as db:
+        db.execute("""CREATE TRIGGER fail BEFORE INSERT ON bookings
+         BEGIN SELECT RAISE(ABORT, 'simulated storage failure'); END""")
+    with pytest.raises(sqlite3.IntegrityError, match="simulated storage failure"):
+        client.post(BOOK, headers=user, json={"tickets": 3})
+    assert available(client, user) == 7
+    assert client.get(MINE, headers=user).json() == []
+
+
+def test_admin_cannot_reopen_started_event_to_bypass_deadline(client, admin, make_event, clock):
+    make_event(starts_at="2030-01-01T12:01Z")
+    clock.now = clock.now.replace(minute=1)
+    res = client.put("/api/events/1", headers=admin, json={"starts_at": "2030-01-03T12:00Z"})
+    assert res.status_code == 409
