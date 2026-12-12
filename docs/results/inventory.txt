@@ -1,0 +1,2 @@
+20 customers, 12 seats, 12 confirmations, 8 conflicts, 0 available
+24 cancellation attempts, 12 accepted, 12 conflicts, 12 available

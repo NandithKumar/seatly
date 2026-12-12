@@ -1,0 +1,20 @@
+.....................................................................    [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                   Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------
+backend/__init__.py        0      0      0      0 100.0%
+backend/app.py            26      0      2      0 100.0%
+backend/auth.py           74      0     12      0 100.0%
+backend/bookings.py       59      0     18      0 100.0%
+backend/database.py       19      0      2      0 100.0%
+backend/demo.py           15      0      6      0 100.0%
+backend/events.py         69      0     18      0 100.0%
+backend/inventory.py      69      0     12      0 100.0%
+backend/reports.py         9      0      0      0 100.0%
+backend/server.py         52      1      8      2  95.0%   47->49, 74
+------------------------------------------------------------------
+TOTAL                    392      1     78      2  99.4%
+Required test coverage of 90.0% reached. Total coverage: 99.36%
+69 passed in 7.79s

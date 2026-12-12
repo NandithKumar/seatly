@@ -1,0 +1,18 @@
+<testsuites id="" name="" tests="7" failures="0" skipped="0" errors="0" time="13.484206">
+<testsuite name="journey.spec.ts" timestamp="2026-12-12T19:56:08.435Z" hostname="" tests="7" failures="0" skipped="0" time="11.309" errors="0">
+<testcase name="registration, sign out and real login survive a reload" classname="journey.spec.ts" time="1.513">
+</testcase>
+<testcase name="filter, review a quote, reserve, download calendar event and cancel" classname="journey.spec.ts" time="1.674">
+</testcase>
+<testcase name="admin publishes, edits, releases seats and removes an event" classname="journey.spec.ts" time="3.288">
+</testcase>
+<testcase name="mobile filters, saved favourites, no results and sold-out state" classname="journey.spec.ts" time="1.982">
+</testcase>
+<testcase name="an open checkout disables at start time without another click" classname="journey.spec.ts" time="0.91">
+</testcase>
+<testcase name="an organizer changing a price cannot silently change an open quote" classname="journey.spec.ts" time="0.931">
+</testcase>
+<testcase name="admin can isolate the confirmed value of one event" classname="journey.spec.ts" time="1.011">
+</testcase>
+</testsuite>
+</testsuites>
