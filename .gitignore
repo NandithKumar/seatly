@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env*
+!.env.example
+.pytest_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+data/
+*.sqlite*
+node_modules/
+dist/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.DS_Store
