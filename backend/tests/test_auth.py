@@ -10,7 +10,7 @@ from backend.app import create_app
 
 def test_account_survives_restart_without_storing_password(client, user, path, clock):
     with sqlite3.connect(path) as db:
-        encoded, = db.execute("SELECT password_hash FROM users").fetchone()
+        (encoded,) = db.execute("SELECT password_hash FROM users").fetchone()
         assert encoded.startswith("$argon2id$") and CREDENTIALS["password"] not in encoded
     with TestClient(create_app(path, SECRET, clock)) as fresh:
         login = fresh.post("/api/auth/login", json={**CREDENTIALS, "email": "DEV@example.com"})
@@ -25,7 +25,9 @@ def test_duplicate_email(client, user):
     assert r.status_code == 409 and "email" in r.text.lower()
 
 
-@pytest.mark.parametrize("changes", [{"email":"bad"}, {"password":"short"}, {"role":"admin"}, {"name":"  "}])
+@pytest.mark.parametrize(
+    "changes", [{"email": "bad"}, {"password": "short"}, {"role": "admin"}, {"name": "  "}]
+)
 def test_registration_rejects_invalid_data_and_role_injection(client, changes):
     r = client.post("/api/auth/register", json={**CREDENTIALS, **changes})
     assert r.status_code == 422
@@ -33,15 +35,22 @@ def test_registration_rejects_invalid_data_and_role_injection(client, changes):
 
 
 def test_login_errors_do_not_reveal_membership(client, user):
-    failures = [client.post("/api/auth/login", json={**CREDENTIALS, **change})
-                for change in [{"email":"none@example.com"}, {"password":"incorrect"}]]
+    failures = [
+        client.post("/api/auth/login", json={**CREDENTIALS, **change})
+        for change in [{"email": "none@example.com"}, {"password": "incorrect"}]
+    ]
     assert all(r.status_code == 401 for r in failures)
     assert failures[0].json() == failures[1].json()
 
 
 def test_expiry_signature_and_missing_token(client, user, clock):
     assert client.get("/api/auth/me").status_code == 401
-    assert client.get("/api/auth/me", headers={"Authorization": user["Authorization"]+"x"}).status_code == 401
+    assert (
+        client.get(
+            "/api/auth/me", headers={"Authorization": user["Authorization"] + "x"}
+        ).status_code
+        == 401
+    )
     clock.now += timedelta(hours=2)
     assert client.get("/api/auth/me", headers=user).status_code == 401
 
