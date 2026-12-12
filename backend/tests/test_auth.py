@@ -8,11 +8,11 @@ from fastapi.testclient import TestClient
 from backend.app import create_app
 
 
-def test_account_survives_restart_without_storing_password(client, user, path, clock):
-    with sqlite3.connect(path) as db:
+def test_account_survives_restart_without_storing_password(client, user, db_path, clock):
+    with sqlite3.connect(db_path) as db:
         (encoded,) = db.execute("SELECT password_hash FROM users").fetchone()
         assert encoded.startswith("$argon2id$") and CREDENTIALS["password"] not in encoded
-    with TestClient(create_app(path, SECRET, clock)) as fresh:
+    with TestClient(create_app(db_path, SECRET, clock)) as fresh:
         login = fresh.post("/api/auth/login", json={**CREDENTIALS, "email": "DEV@example.com"})
         assert login.status_code == 200
         assert "password" not in login.text
@@ -55,6 +55,6 @@ def test_expiry_signature_and_missing_token(client, user, clock):
     assert client.get("/api/auth/me", headers=user).status_code == 401
 
 
-def test_fail_closed_on_short_secret(path, clock):
+def test_fail_closed_on_short_secret(db_path, clock):
     with pytest.raises(ValueError):
-        create_app(path, "weak", clock)
+        create_app(db_path, "weak", clock)

@@ -21,13 +21,13 @@ def clock():
 
 
 @pytest.fixture
-def path(tmp_path):
+def db_path(tmp_path):
     return tmp_path / "tickets.sqlite3"
 
 
 @pytest.fixture
-def client(path, clock):
-    with TestClient(create_app(path, SECRET, clock)) as api:
+def client(db_path, clock):
+    with TestClient(create_app(db_path, SECRET, clock)) as api:
         yield api
 
 
