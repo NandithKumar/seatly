@@ -43,3 +43,21 @@ def test_bootstrap_admin_does_not_elevate_existing_user(client, user):
         "/api/auth/login", json={"email": "owner@example.com", "password": "long-random-password"}
     )
     assert r.json()["user"]["role"] == "admin"
+
+
+def test_command_line_provision_and_loopback(tmp_path, monkeypatch):
+    from backend import server
+
+    args = ["server", "--data", str(tmp_path)]
+    monkeypatch.setattr("sys.argv", args + ["--create-admin"])
+    monkeypatch.setattr("builtins.input", lambda _: "owner@example.com")
+    monkeypatch.setattr(server, "getpass", lambda _: "secure-local-password")
+    server.main()
+    with pytest.raises(SystemExit):
+        server.main()
+    args += ["--port", "8801"]
+    monkeypatch.setattr("sys.argv", args)
+    called = []
+    monkeypatch.setattr(server.uvicorn, "run", lambda app, host, port: called.append((host, port)))
+    server.main()
+    assert called == [("127.0.0.1", 8801)]

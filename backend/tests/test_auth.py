@@ -58,3 +58,16 @@ def test_expiry_signature_and_missing_token(client, user, clock):
 def test_fail_closed_on_short_secret(db_path, clock):
     with pytest.raises(ValueError):
         create_app(db_path, "weak", clock)
+
+
+def test_trimmed_display_name_and_removed_account(client):
+    r = client.post("/api/auth/register", json={**CREDENTIALS, "name": "  Tara Rose  "})
+    assert r.json()["user"]["name"] == "Tara Rose"
+    with client.app.state.db.connection(write=True) as db:
+        db.execute("DELETE FROM users")
+    assert (
+        client.get(
+            "/api/auth/me", headers={"Authorization": "Bearer " + r.json()["access_token"]}
+        ).status_code
+        == 401
+    )

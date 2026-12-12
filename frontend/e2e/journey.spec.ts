@@ -120,3 +120,48 @@ test("mobile filters, saved favourites, no results and sold-out state", async ({
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(390);
 });
+
+test("an open checkout disables at start time without another click", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await demo(page);
+  const event = page.locator("article").filter({ hasText: "Echoes Live" });
+  const at = Date.parse(
+    (await event.locator("time").getAttribute("datetime"))!,
+  );
+  await page.clock.setSystemTime(at - 1800);
+  await event.getByRole("button", { name: "Book", exact: true }).click();
+  const button = page.getByRole("button", { name: "Confirm booking" });
+  await expect(button).toBeEnabled();
+  await page.clock.fastForward(1900);
+  await expect(button).toBeDisabled({ timeout: 1800 });
+  await expect(page.getByRole("dialog")).toContainText("has started");
+});
+
+test("an organizer changing a price cannot silently change an open quote", async ({
+  page,
+  request,
+}) => {
+  await demo(page);
+  const event = page.locator("article").filter({ hasText: "Prism Soundscape" });
+  await event.getByRole("button", { name: "Book", exact: true }).click();
+  const { access_token } = await (
+    await request.post("/api/auth/login", {
+      data: { email: "host@example.com", password: "Seatly-demo1" },
+    })
+  ).json();
+  const headers = { Authorization: "Bearer " + access_token };
+  const [show] = await (
+    await request.get("/api/events/search?name=Prism", { headers })
+  ).json();
+  const edit = await request.put("/api/events/" + show.id, {
+    headers,
+    data: { ticket_price: show.ticket_price + 10 },
+  });
+  expect(edit.ok()).toBeTruthy();
+  await page.getByText("Confirm booking").click();
+  await expect(page.getByRole("alert")).toContainText("Ticket price changed");
+  await page.getByLabel("Close dialog").click();
+  await expect(event).toContainText("₹1,209");
+});

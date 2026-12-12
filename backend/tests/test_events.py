@@ -136,3 +136,27 @@ def test_upcoming_sorted_and_search_is_composable(client, user, make_event, cloc
     )
     token = {"Authorization": "Bearer " + new.json()["access_token"]}
     assert client.get("/api/events", headers=token).json() == [later]
+
+
+@pytest.mark.parametrize(
+    "body", [{}, {"version": 1}, {"name": None}, {"code": " "}, {"seats_available": False}]
+)
+def test_edit_rejects_empty_or_malformed_fields(client, admin, event, body):
+    assert client.put("/api/events/1", headers=admin, json=body).status_code == 422
+    assert client.get("/api/events", headers=admin).json() == [event]
+
+
+def test_invalid_calendar_bounds_and_large_ids(client, user):
+    response = client.get(
+        "/api/events/search", headers=user, params={"date_to": "2030-01-02T02:00"}
+    )
+    assert response.status_code == 422
+    too_big = 2**65
+    for url in [f"/api/events/{too_big}/book", f"/api/bookings/{too_big}/cancel"]:
+        assert client.post(url, headers=user, json={"tickets": 1}).status_code == 422
+
+
+def test_unicode_search(client, user, make_event):
+    item = make_event(name="Été au théâtre", venue="Café Mocha")
+    for params in [{"name": "été"}, {"q": "THÉÂTRE"}, {"venue": "CAFÉ"}]:
+        assert client.get("/api/events/search", params=params, headers=user).json() == [item]
