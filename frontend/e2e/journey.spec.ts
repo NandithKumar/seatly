@@ -165,3 +165,13 @@ test("an organizer changing a price cannot silently change an open quote", async
   await page.getByLabel("Close dialog").click();
   await expect(event).toContainText("₹1,209");
 });
+
+test("admin can isolate the confirmed value of one event", async ({ page }) => {
+  await demo(page, "admin");
+  await page.getByRole("link", { name: "Manage events" }).click();
+  await page.getByPlaceholder("Search events, venues...").fill("Echoes");
+  const totals = page.getByLabel("Event totals");
+  await expect(totals).toContainText("Upcoming events1");
+  await expect(totals).toContainText("Seats available18");
+  await expect(totals).toContainText("Booking value₹0");
+});
