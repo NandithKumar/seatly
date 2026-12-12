@@ -26,6 +26,7 @@ import {
   money,
   photo,
   started,
+  useStartBoundary,
   time,
 } from "./ui";
 import { Reserve } from "./Tickets";
@@ -93,6 +94,7 @@ export function Discover({
     revision,
     query ? 180 : 0,
   );
+  useStartBoundary(data);
   const count = Object.values(filters).filter(Boolean).length;
   const filtered = !!(query || category || count);
   useEffect(() => {
@@ -154,7 +156,7 @@ export function Discover({
       <div className="chips">
         {["", ...categories].map((c) => {
           const label = c || "All events",
-            Icon = icons[label] || Tag;
+            Icon = Object.hasOwn(icons, label) ? icons[label] : Tag;
           return (
             <button
               key={c}

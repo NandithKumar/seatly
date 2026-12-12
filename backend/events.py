@@ -8,6 +8,7 @@ from .inventory import (
     Edit,
     Event,
     Price,
+    ResourceId,
     check_capacity,
     get_event,
     iso,
@@ -27,7 +28,7 @@ def create(body: Event, request: Request):
 
 
 @router.put("/{event_id}", dependencies=[Depends(admin)])
-def update(event_id: int, body: Edit, request: Request):
+def update(event_id: ResourceId, body: Edit, request: Request):
     with request.app.state.db.connection(write=True) as db:
         old = present(get_event(db, event_id))
         require_upcoming(old, request.app.state.clock())
@@ -40,7 +41,7 @@ def update(event_id: int, body: Edit, request: Request):
 
 
 @router.post("/{event_id}/add-seats", dependencies=[Depends(admin)])
-def add_seats(event_id: int, body: AddSeats, request: Request):
+def add_seats(event_id: ResourceId, body: AddSeats, request: Request):
     with request.app.state.db.connection(write=True) as db:
         old = get_event(db, event_id)
         require_upcoming(old, request.app.state.clock())
@@ -53,7 +54,7 @@ def add_seats(event_id: int, body: AddSeats, request: Request):
 
 
 @router.delete("/{event_id}", status_code=204, dependencies=[Depends(admin)])
-def remove(event_id: int, request: Request):
+def remove(event_id: ResourceId, request: Request):
     with request.app.state.db.connection(write=True) as db:
         get_event(db, event_id)
         if reserved(db, event_id):
@@ -95,10 +96,10 @@ def listing(
     clauses = ["archived=0", "starts_at>?"]
     args = [iso(request.app.state.clock())]
     for expr, value in [
-        ("instr(lower(name),lower(?))", name.strip()),
-        ("instr(lower(venue),lower(?))", venue.strip()),
-        ("category=? COLLATE NOCASE", category.strip()),
-        ("instr(lower(name||' '||venue||' '||category||' '||code),lower(?))", q.strip()),
+        ("instr(fold(name),fold(?))", name.strip()),
+        ("instr(fold(venue),fold(?))", venue.strip()),
+        ("fold(category)=fold(?)", category.strip()),
+        ("instr(fold(name||' '||venue||' '||category||' '||code),fold(?))", q.strip()),
         ("starts_at>=?", lower),
         ("starts_at<=?", upper),
         ("price_paise>=?", int(min_price * 100) if min_price is not None else None),

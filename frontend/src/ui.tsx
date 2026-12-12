@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { X, CalendarDays, MapPin } from "lucide-react";
 import type { Show } from "./api";
 
@@ -21,6 +21,22 @@ export const time = (s: string) =>
     hour12: true,
   }).toUpperCase();
 export const started = (show: Show) => Date.parse(show.starts_at) <= Date.now();
+// Render at the next start boundary, independently of the network refresh.
+export function useStartBoundary(shows: Show[]) {
+  const [tick, redraw] = useState(0);
+  const now = Date.now();
+  let next = Infinity;
+  for (const e of shows) {
+    const at = Date.parse(e.starts_at);
+    if (at > now && at < next) next = at;
+  }
+  useEffect(() => {
+    if (!Number.isFinite(next)) return;
+    const delay = Math.min(2_000_000_000, Math.max(0, next - Date.now()));
+    const timer = window.setTimeout(() => redraw((n) => n + 1), delay);
+    return () => window.clearTimeout(timer);
+  }, [next, tick]);
+}
 export const localDate = (d: Date) =>
   new Date(d.getTime() - d.getTimezoneOffset() * 60000)
     .toISOString()

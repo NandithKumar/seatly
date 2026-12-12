@@ -16,6 +16,7 @@ class Database:
     def connection(self, *, write=False):
         with closing(sqlite3.connect(self.path, timeout=10, isolation_level=None)) as db:
             db.row_factory = sqlite3.Row
+            db.create_function("fold", 1, str.casefold, deterministic=True)
             db.execute("PRAGMA foreign_keys=ON")
             with db:
                 if write:

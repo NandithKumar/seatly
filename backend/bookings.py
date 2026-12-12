@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, Header, HTTPException, Request
 
 from .auth import current_user
-from .inventory import Count, Input, Price, get_event, iso, present, require_upcoming
+from .inventory import Count, Input, Price, ResourceId, get_event, iso, present, require_upcoming
 
 router = APIRouter(prefix="/api", tags=["Bookings"])
 
@@ -40,7 +40,7 @@ def mine(request: Request, user=Depends(current_user)):
 
 @router.post("/events/{event_id}/book", status_code=201)
 def book(
-    event_id: int,
+    event_id: ResourceId,
     body: Order,
     request: Request,
     user=Depends(current_user),
@@ -84,7 +84,7 @@ def book(
 
 
 @router.post("/bookings/{booking_id}/cancel")
-def cancel(booking_id: int, request: Request, user=Depends(current_user)):
+def cancel(booking_id: ResourceId, request: Request, user=Depends(current_user)):
     with request.app.state.db.connection(write=True) as db:
         order = db.execute("SELECT * FROM bookings WHERE id=?", (booking_id,)).fetchone()
         if not order:

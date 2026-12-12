@@ -3,9 +3,10 @@ from datetime import UTC
 from decimal import Decimal
 from typing import Annotated
 
-from fastapi import HTTPException
+from fastapi import HTTPException, Path
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
+ResourceId = Annotated[int, Path(ge=1, le=2**63 - 1)]
 Code = Annotated[str, StringConstraints(min_length=1, max_length=40, pattern=r"^[a-zA-Z0-9_-]+$")]
 Label = Annotated[str, StringConstraints(min_length=1, max_length=140)]
 Price = Annotated[Decimal, Field(ge=0, le=9999999, decimal_places=2)]

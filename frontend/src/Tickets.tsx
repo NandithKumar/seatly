@@ -9,6 +9,7 @@ import {
   money,
   photo,
   started,
+  useStartBoundary,
   day,
   formatDate,
 } from "./ui";
@@ -19,6 +20,7 @@ export function Reserve({ event, close }: { event: Show; close: () => void }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const retry = useRef({ count: "", key: "" });
+  useStartBoundary([event]);
   const n = Number(count);
   const valid =
     Number.isInteger(n) &&
@@ -196,6 +198,7 @@ export function Bookings() {
   const [target, setTarget] = useState<Booking>();
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState("");
+  useStartBoundary(data.map((b) => b.event));
   async function cancel() {
     if (!target || busy) return;
     setBusy(true);
@@ -305,7 +308,9 @@ export function Bookings() {
             {target.tickets === 1 ? "seat" : "seats"} for{" "}
             <b>{target.event.name}</b>. This cannot be undone.
           </p>
-          <Notice error={failure} />
+          <Notice
+            error={started(target.event) ? "This event has started." : failure}
+          />
           <div className="actions">
             <button
               className="secondary"
@@ -314,7 +319,11 @@ export function Bookings() {
             >
               Keep tickets
             </button>
-            <button className="danger" disabled={busy} onClick={cancel}>
+            <button
+              className="danger"
+              disabled={busy || started(target.event)}
+              onClick={cancel}
+            >
               Yes, cancel
             </button>
           </div>
