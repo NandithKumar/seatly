@@ -208,3 +208,78 @@ ChatGPT (Codex)
 **Before uploading**, review the AI disclosure and `prompts/ChatGPT-Codex.txt`. I used the assessment’s plain-text fallback because a native chat export was unavailable. Include any other AI sessions you used.
 
 I tested the app locally on Linux. I haven’t deployed or submitted it.
+
+User
+
+wait delpoy means what  here
+
+ChatGPT (Codex)
+
+**Deployment means putting your application online** so recruiters can access and test it directly through a website link without downloading or installing anything.
+
+For example, your application could have a URL like `https://seatly.onrender.com` (illustrative).
+
+| Without deployment | With deployment |
+|---|---|
+| Runs on your laptop | Runs on an online server |
+| Requires installation | Opens directly in a browser |
+| Recruiters must set it up | Recruiters can test it instantly |
+
+Your assessment explicitly mentions deployment as **optional brownie points**.
+
+For Seatly, I recommend deploying:
+
+- **Frontend:** Vercel
+- **Backend:** Render
+- **Database:** PostgreSQL on Neon
+
+We can explore free-tier options for all three.
+
+**My recommendation is to deploy it.** A working live application alongside your Git bundle, test results and documentation would make your submission more compelling.
+
+User
+
+ok if its good then edploy it if not no i will leave it to u
+
+ChatGPT (Codex)
+
+I’ll check whether I can put the full app online with persistent bookings and safe admin access. I’ll keep the verified bundle intact and avoid any paid setup.
+
+ChatGPT (Codex)
+
+The available host starts private and requires your explicit choice to let anyone with the link open the demo. Which access should I use? Each visitor will have separate sample data, and your Git bundle and chat history will stay private.
+
+Anyone with the link, so recruiters can try it
+Only me for now
+
+ChatGPT (Codex)
+
+The available host runs JavaScript and a managed SQLite database. It can’t run the submitted Python server directly. I’ll keep FastAPI in the assessment project and build a separate hosted demo using the same React interface. Each browser will get its own sample data, so one reviewer’s admin changes won’t affect anyone else.
+
+ChatGPT (Codex)
+
+I’ve added tests for the hosted demo’s main risk. They check that a visitor can’t use another browser’s login or change its events, even with the demo admin role. I’m also testing the last-seat and double-cancellation cases against the hosted version’s database logic.
+
+ChatGPT (Codex)
+
+All five hosted API tests passed locally, including browser isolation and competing bookings. The deployment build also passed. I’ll now try the attendee and admin screens in a browser before publishing.
+
+ChatGPT (Codex)
+
+::browser-complete{title="Verified both Seatly demo roles"}
+
+ChatGPT (Codex)
+
+Seatly is deployed privately, and the host confirmed publication. Both demo roles worked in the browser preview. The link is currently owner-only, so recruiters can’t open it yet. I’ll update the assessment bundle with the deployment notes and this conversation while keeping the original download available.
+
+ChatGPT (Codex)
+
+::browser-complete{title="Confirmed the private login screen"}
+
+ChatGPT (Codex)
+
+[Open Seatly](https://seatly-events-nk.fondzebu256.chatgpt.site) — **deployed privately**. I verified the live link requires sign-in. Recruiters can’t access it yet.
+
+Both demo roles worked in preview. The hosted demo uses React with a JavaScript backend and D1. The [Paladugu_Nandith_Kumar.bundle]([local path redacted]) download keeps your original FastAPI and SQLite app, plus the updated deployment notes and AI chat history.
+
+Reply **“Make it public”** to let anyone with the link try the demo. The Git bundle and chat history will stay private.

@@ -15,7 +15,7 @@ Use Python 3.11 or 3.12 with pip and venv. A fresh Git clone also needs Node.js 
 If you received the Git bundle, clone it in a terminal from the folder containing the file.
 
 ```sh
-git clone Paladugu-Nandith-Kumar.bundle Seatly
+git clone Paladugu_Nandith_Kumar.bundle Seatly
 cd Seatly
 ```
 
@@ -176,6 +176,12 @@ npm test
 
 The backend suite uses temporary on-disk databases and a controllable clock. Playwright starts an isolated API on port 8193. The GitHub Actions workflow runs lint, formatting, coverage, concurrency, compilation and browser checks on pushes and pull requests.
 
+## Optional hosted demonstration
+
+The assessment runs locally using FastAPI, Argon2id, JWT and SQLite. A separate, owner-only review site has been deployed using the React interface and a JavaScript Worker with Cloudflare D1. Its host cannot run the Python server directly. The difference matters when reviewing the source or testing concurrency. Use the local commands above to evaluate the exact submitted API. The private site is omitted from the quick-start instructions because reviewers cannot open it without a sharing change.
+
+The review environment gives each browser a separate, time-limited set of sample events. Each environment expires after 24 hours. An update checks the stored revision before committing its changes. The demo uses short-lived opaque tokens and fictional `@example.com` accounts. It cannot access the submitted SQLite file. Two browser profiles demonstrate separate catalogues. Use the same browser profile to switch between attendee and admin when checking inventory.
+
 ## Screenshots
 
 The screenshots came from the running application with local demo data. [Photo sources and credits](docs/ASSETS.md) are included.
@@ -198,5 +204,7 @@ I supplied the assessment brief and asked **ChatGPT with Codex** to build a work
 The most useful part of this workflow was turning ambiguous situations into tests. A server-side deadline check passed while a checkout left open in the browser still appeared actionable. A browser test advanced the clock to reproduce the issue, and the fix added a timer. Another test showed SQLite's default case conversion missed accented names. The application now registers Unicode case folding on every connection.
 
 The main risk is that one assistant can write a test and implementation with the same incorrect assumption. The project checks the same behaviour at different levels. For example, the API tests inspect state after an injected database error, and a separate script starts a real server, signs in distinct customers and checks the final balance. These checks improve confidence in the business rules. They cannot establish that the service is ready for arbitrary traffic or replace understanding how the transaction works.
+
+After the original build, I asked ChatGPT to decide whether to deploy a demo. It adapted the React client to a separate hosting environment, wrote the JavaScript Worker and storage tests, and published the site privately. Five additional adapter checks passed locally. The preview loaded both demo roles. The deployed URL displayed the host’s sign-in screen, so the public reviewer flow and live database operations were not verified. The optional adapter is maintained in a separate deployment repository and is excluded from the 76 assessment tests.
 
 The [ChatGPT conversation](prompts/ChatGPT-Codex.txt) is a plain-text copy of the user-facing assessment conversation. The coding environment did not provide a native conversation export. The file contains the prompts and assistant replies, with local delivery paths redacted where applicable.
