@@ -108,7 +108,7 @@ test("mobile filters, saved favourites, no results and sold-out state", async ({
     .filter({ hasText: "The Last Monologue" });
   await expect(card.getByRole("button", { name: "Sold out" })).toBeDisabled();
   await card.getByLabel("Save The Last Monologue").click();
-  await page.getByRole("button", { name: "Filters" }).click();
+  await page.getByRole("button", { name: "Filters", exact: true }).click();
   await page.getByLabel("Saved only").check();
   await page.getByText("Apply filters").click();
   await expect(page.locator("article")).toHaveCount(1);
