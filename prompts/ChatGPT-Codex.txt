@@ -283,3 +283,30 @@ ChatGPT (Codex)
 Both demo roles worked in preview. The hosted demo uses React with a JavaScript backend and D1. The [Paladugu_Nandith_Kumar.bundle]([local path redacted]) download keeps your original FastAPI and SQLite app, plus the updated deployment notes and AI chat history.
 
 Reply **“Make it public”** to let anyone with the link try the demo. The Git bundle and chat history will stay private.
+
+User
+
+ok make it public and tell the next steps to do i have not much tme now
+
+ChatGPT (Codex)
+
+I’ll make the demo public now, verify the access setting, and update the submission bundle with the live link.
+
+ChatGPT (Codex)
+
+[Seatly is public](https://seatly-events-nk.fondzebu256.chatgpt.site). Open the original assessment email now and find the **Option 2 upload link**. I’ll check the live demo and give you the updated `.bundle` to upload there.
+
+ChatGPT (Codex)
+
+::browser-complete{title="Verified public Seatly access"}
+
+ChatGPT (Codex)
+
+**Seatly is public.** I verified that **Demo attendee** loads events without a ChatGPT login.
+
+1. Download [PaladuguNandithKumar.bundle]([local path redacted]). I verified the bundle and cloned it successfully.
+2. Open your original assessment email and follow **Option 2 → Upload link**. Upload this file as-is. You don’t need GitHub.
+3. If there’s a live demo field, paste [https://seatly-events-nk.fondzebu256.chatgpt.site](https://seatly-events-nk.fondzebu256.chatgpt.site). It’s also in the README.
+4. Click **Submit** and save a screenshot of the confirmation.
+
+**You still need to submit the file.** The bundle contains the FastAPI and SQLite project. The public demo uses a separate JavaScript backend with Cloudflare D1.

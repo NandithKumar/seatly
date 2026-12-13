@@ -4,7 +4,7 @@
 
 Seatly lets people discover upcoming events, reserve tickets and cancel before the start time. Organizers manage inventory and see the value of confirmed bookings. The React and TypeScript interface talks to a FastAPI REST service backed by an on-disk SQLite database.
 
-[Run the demo](#run-the-demo) · [Screenshots](#screenshots) · [API](#api) · [Test report](docs/TEST-REPORT.md) · [My AI Usage](#my-ai-usage)
+[Try the public demo](https://seatly-events-nk.fondzebu256.chatgpt.site) · [Run locally](#run-the-demo) · [Screenshots](#screenshots) · [API](#api) · [Test report](docs/TEST-REPORT.md) · [My AI Usage](#my-ai-usage)
 
 ![Seatly discovery page with upcoming concerts, sport, comedy and conferences](docs/screens/discover.jpg)
 
@@ -15,7 +15,7 @@ Use Python 3.11 or 3.12 with pip and venv. A fresh Git clone also needs Node.js 
 If you received the Git bundle, clone it in a terminal from the folder containing the file.
 
 ```sh
-git clone Paladugu_Nandith_Kumar.bundle Seatly
+git clone PaladuguNandithKumar.bundle Seatly
 cd Seatly
 ```
 
@@ -178,7 +178,7 @@ The backend suite uses temporary on-disk databases and a controllable clock. Pla
 
 ## Optional hosted demonstration
 
-The assessment runs locally using FastAPI, Argon2id, JWT and SQLite. A separate, owner-only review site has been deployed using the React interface and a JavaScript Worker with Cloudflare D1. Its host cannot run the Python server directly. The difference matters when reviewing the source or testing concurrency. Use the local commands above to evaluate the exact submitted API. The private site is omitted from the quick-start instructions because reviewers cannot open it without a sharing change.
+Open [Seatly](https://seatly-events-nk.fondzebu256.chatgpt.site) and choose **Demo attendee** to book tickets or **Demo admin** to manage events. No ChatGPT login is required. The public demo uses the React interface with a JavaScript Worker and Cloudflare D1 because the host cannot run the Python server directly. Use the local setup above to evaluate the submitted FastAPI, Argon2id, JWT and SQLite implementation and its concurrency tests.
 
 The review environment gives each browser a separate, time-limited set of sample events. Each environment expires after 24 hours. An update checks the stored revision before committing its changes. The demo uses short-lived opaque tokens and fictional `@example.com` accounts. It cannot access the submitted SQLite file. Two browser profiles demonstrate separate catalogues. Use the same browser profile to switch between attendee and admin when checking inventory.
 
@@ -205,6 +205,6 @@ The most useful part of this workflow was turning ambiguous situations into test
 
 The main risk is that one assistant can write a test and implementation with the same incorrect assumption. The project checks the same behaviour at different levels. For example, the API tests inspect state after an injected database error, and a separate script starts a real server, signs in distinct customers and checks the final balance. These checks improve confidence in the business rules. They cannot establish that the service is ready for arbitrary traffic or replace understanding how the transaction works.
 
-After the original build, I asked ChatGPT to decide whether to deploy a demo. It adapted the React client to a separate hosting environment, wrote the JavaScript Worker and storage tests, and published the site privately. Five additional adapter checks passed locally. The preview loaded both demo roles. The deployed URL displayed the host’s sign-in screen, so the public reviewer flow and live database operations were not verified. The optional adapter is maintained in a separate deployment repository and is excluded from the 76 assessment tests.
+After the original build, I asked ChatGPT to decide whether to deploy a demo. It adapted the React client to a separate hosting environment, wrote the JavaScript Worker and storage tests, and initially published the site privately. Five additional adapter checks passed locally. The preview loaded both demo roles. At my request, ChatGPT then made the demo public and verified that a visitor could open the URL, choose Demo attendee and load the event catalogue without a ChatGPT login. The optional adapter is maintained in a separate deployment repository and is excluded from the 76 assessment tests.
 
 The [ChatGPT conversation](prompts/ChatGPT-Codex.txt) is a plain-text copy of the user-facing assessment conversation. The coding environment did not provide a native conversation export. The file contains the prompts and assistant replies, with local delivery paths redacted where applicable.
